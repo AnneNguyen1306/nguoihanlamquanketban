@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trắc nghiệm 50 Từ Vựng B2-C1: Văn hóa Hội nhóm Hàn Quốc (EP69)</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #f8f9fa; /* Nền xám sáng */
+            color: #333; 
+            margin: 0; 
+            padding: 20px; 
+            font-size: 16px; 
+        }
+        .container { max-width: 95%; margin: 0 auto; } 
+        h1 { text-align: center; color: #2c3e50; font-size: 1.8em; margin-bottom: 20px; line-height: 1.4;}
+        
+        /* Bảng điểm ghim trên cùng */
+        .score-banner {
+            position: sticky;
+            top: 10px;
+            background: #2c3e50; /* Xanh Navy */
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            z-index: 100;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* --- KHUNG CÂU HỎI --- */
+        .question-card { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            margin-bottom: 15px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08); 
+            border-top: 5px solid #f39c12; /* Viền Vàng Mustard */
+        }
+        .q-header { 
+            font-size: 1em; 
+            color: #7f8c8d; 
+            font-weight: bold; 
+            margin-bottom: 10px; 
+            text-transform: uppercase;
+        }
+        .q-word { 
+            font-size: 2.5em; 
+            font-weight: bold; 
+            color: #2c3e50; 
+            margin-bottom: 15px; 
+            text-align: center; 
+        }
+        
+        /* Lưới đáp án */
+        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        @media (max-width: 600px) { .options { grid-template-columns: 1fr; } }
+        
+        .opt-btn { 
+            padding: 15px; font-size: 1.1em; border: 2px solid #e0e6ed; 
+            border-radius: 8px; background: #fff; cursor: pointer; 
+            transition: 0.2s; text-align: center; font-weight: bold; color: #34495e;
+        }
+        .opt-btn:hover:not(:disabled) { border-color: #f39c12; background: #fef9e7; }
+        .opt-btn:disabled { cursor: default; }
+        .opt-btn.correct { background: #d4edda; border-color: #28a745; color: #155724; }
+        .opt-btn.wrong { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+        
+        /* --- KHUNG GIẢI THÍCH CHI TIẾT --- */
+        .explanation { 
+            margin-top: 15px; 
+            padding: 15px; 
+            border-radius: 8px; 
+            background: #fdfefe; 
+            border-left: 5px solid #e74c3c; 
+            line-height: 1.6;
+            animation: fadeIn 0.4s ease-in-out;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+        }
+
+        .correct-ans { 
+            color: #c0392b; 
+            font-size: 1.3em; 
+            display: block; 
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .explanation .meaning { 
+            margin-bottom: 15px; 
+            color: #2c3e50; 
+            font-size: 1.15em; 
+        }
+        
+        /* --- KHU VỰC VÍ DỤ --- */
+        .example-box {
+            background: #f4f6f7; 
+            padding: 15px; 
+            border-radius: 6px; 
+            margin-bottom: 15px; 
+            border-left: 4px solid #f39c12;
+        }
+        .example-box .ex-header strong {
+            font-size: 1.2em;
+            color: #d35400;
+        }
+
+        .example-box .kr-ex { 
+            font-weight: bold; 
+            font-size: 1.4em; 
+            color: #2c3e50;
+            margin-left: 8px; 
+            display: block;
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+
+        .example-box .vn-ex { 
+            font-size: 1.15em; 
+            color: #34495e; 
+            margin-top: 12px;
+            border-top: 1px dashed #bdc3c7;
+            padding-top: 10px;
+        }
+
+        /* --- PHÂN TÍCH HÁN HÀN --- */
+        .han-viet-box {
+            display: block; 
+            background: #fdf2e9; 
+            color: black; 
+            padding: 12px; 
+            border-radius: 5px; 
+            font-size: 1.15em; 
+            border: 1px solid #f5cba7;
+        }
+        .han-viet-box span { 
+            font-weight: bold; 
+            color: #d35400; 
+            font-size: 1.1em;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bài tập Trắc nghiệm: 50 Từ vựng B2-C1<br> Văn hóa Hội nhóm & Giao lưu tại Hàn Quốc (EP69)</h1>
+    <div class="score-banner" id="score-text">Điểm: 0 / 0 (Đã làm: 0/50)</div>
+    <div id="quiz-container"></div>
+</div>
+
+<script>
+// Dữ liệu 50 từ vựng lấy từ Script
+const vocabList = [
+    { kr: "스몰토크", vn: "Trò chuyện xã giao (Small talk)", detail: "Những cuộc nói chuyện ngắn, xã giao nhẹ nhàng với người lạ hoặc người không quá thân.", ex_kr: "한국인들이 스몰 토크를 잘 안 한다고는 하지만, 한국인들도 어릴 때는 그냥 동네 놀이터에 나가면 거기에 있는 친구랑 친해지고 바로 같이 놀고 그런 추억들이 다들 있거든요.", ex_vn: "Mặc dù người ta hay bảo người Hàn Quốc ít khi nói chuyện xã giao, nhưng thực ra ai cũng có kỷ niệm thời bé, hễ ra sân chơi trong xóm là kết bạn rồi chơi ngay với những đứa trẻ ở đó.", han: "💬 <span>Từ ngoại lai (Small talk).</span>" },
+    { kr: "장난 아니다", vn: "Không đùa được đâu, Khủng khiếp", detail: "Cách nói nhấn mạnh mức độ cực kỳ nghiêm trọng, dữ dội hoặc xuất sắc của một sự việc.", ex_kr: "다들 지난주는 잘 지냈나요? 아, 한국은 지난주 장난 아니게 추웠어요. 아마 올해 겨울 중에 제일 추웠던 거 같아요.", ex_vn: "Tuần trước mọi người sống tốt chứ? Chà, tuần trước ở Hàn Quốc lạnh khủng khiếp (không đùa được đâu) luôn. Có lẽ đó là đợt lạnh nhất trong mùa đông năm nay.", han: "🌱 <span>Từ thuần Hàn (장난: trò đùa + 아니다: không phải).</span>" },
+    { kr: "시샘하다", vn: "Ghen tị, Đố kỵ", detail: "Ghen ghét, khó chịu trước những thứ tốt đẹp của người khác (thường dùng trong văn chương, thành ngữ).", ex_kr: "봄이 이제 온다고 하니까 이 봄에 질투를 해서 겨울이 더 막 추워진다는 얘기가 있어요. 그래서 그 봄, 꽃 이런 것들을 시샘한다. 질투한다 해서 이거를 '꽃샘추위'라고 부릅니다.", ex_vn: "Có câu nói rằng vì mùa xuân sắp đến nên mùa đông ghen tị và trở nên lạnh giá hơn. Vì nó đố kỵ, ghen tị với mùa xuân và những bông hoa nên hiện tượng đó được gọi là 'Rét nàng Bân' (Rét ghen hoa).", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "꽃샘추위", vn: "Rét nàng Bân, Rét ghen hoa", detail: "Đợt rét đậm bất ngờ quay lại vào đầu mùa xuân khi hoa vừa nở.", ex_kr: "봄, 꽃 이런 것들을 시샘한다. 질투한다 해서 이거를 '꽃샘추위'라고 부릅니다. 지금 벌써 꽃샘추위라고 해도 될지 모르겠지만, 그래도 이렇게 봄이 온다고 하면 더 추워지는 그런 느낌이 많이 듭니다.", ex_vn: "Vì ghen tị với mùa xuân và những bông hoa nên hiện tượng này được gọi là 'Rét nàng Bân' (Rét ghen hoa). Dù không biết bây giờ gọi là đợt rét ghen hoa đã được chưa, nhưng cứ hễ mùa xuân đến là lại có cảm giác trời trở lạnh hơn như thế.", han: "🌱 <span>Từ thuần Hàn (꽃: hoa + 샘: ghen + 추위: cái lạnh).</span>" },
+    { kr: "단단히", vn: "Thật ấm, Thật kỹ, Thật chắc", detail: "Làm một việc gì đó một cách chắc chắn, chuẩn bị kỹ lưỡng (mặc đồ ấm, trói chặt).", ex_kr: "겨울인 나라에 살고 있으시다면 정말 이번 겨울 꽤 추우니까 다들 옷도 단단히 입으시고, 또 독감 같은 것도 유행하고 하니까 건강관리 특별히 다들 잘 했으면 좋겠습니다.", ex_vn: "Nếu các bạn đang sống ở quốc gia đang là mùa đông thì mùa đông năm nay khá lạnh, mong mọi người hãy mặc quần áo thật ấm (kỹ), và vì dịch cúm cũng đang hoành hành nên hãy đặc biệt chú ý giữ gìn sức khỏe nhé.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "판을 깔아주다", vn: "Tạo sân chơi, Tạo điều kiện", detail: "Thành ngữ: Trải sẵn chiếu/Tạo sẵn một bối cảnh, cơ hội để ai đó có thể thoải mái thể hiện hoặc làm việc gì đó.", ex_kr: "한국 사람들 친절한 편이기는 하지만 스몰토크 같은 거 잘 하지는 못하는 것 같아요. 진짜 \"여기에서 대화를 나눠도 괜찮습니다!\" 이러면서 판을 깔아주지 않으면 뭔가 대화를 잘 못하는 느낌?", ex_vn: "Người Hàn Quốc tuy khá thân thiện nhưng có vẻ không giỏi mấy khoản nói chuyện xã giao. Cảm giác như nếu không tạo sẵn một không gian kiểu 'Mọi người cứ thoải mái trò chuyện ở đây nhé!' thì họ sẽ không biết cách bắt chuyện vậy.", han: "🌱 <span>Từ thuần Hàn (판: Ván/Trận + 깔다: Trải).</span>" },
+    { kr: "정모 (정기모임)", vn: "Buổi offline định kỳ, Họp mặt định kỳ", detail: "Buổi gặp mặt được tổ chức thường xuyên, có kế hoạch rõ ràng của các thành viên trong nhóm/cộng đồng.", ex_kr: "먼저 가장 많이 쓰이는 거는 '정모'라는 용어가 있습니다. 정기모임이라는 말의 줄임말이에요. 말 그대로 정기적으로 모이는 그런 모임입니다.", ex_vn: "Trước tiên, thuật ngữ được sử dụng nhiều nhất là 'Jeong-mo'. Đây là từ viết tắt của 'Họp mặt định kỳ'. Đúng như tên gọi, đó là những buổi tụ tập được diễn ra một cách định kỳ.", han: "<span>정기</span> (Định kỳ) + <span>모임</span> (Họp mặt)." },
+    { kr: "공식적이다", vn: "Chính thức", detail: "Được công bố rõ ràng, đàng hoàng theo quy trình tổ chức.", ex_kr: "어쨌든 간에 이 정모라는 거는 \"이때 우리 다같이 만나요\" 이렇게 오피셜하게 공식적으로 말하는 거예요. 그래서 좀 프로그램도 짜여 있고요, 공식적인 거니까 사람들이 많이 오는 편이에요.", ex_vn: "Dù sao đi nữa thì buổi họp mặt định kỳ này mang ý nghĩa thông báo chính thức một cách official rằng 'Lúc này chúng ta cùng gặp nhau nhé'. Vì vậy chương trình cũng được lên sẵn, và vì là sự kiện chính thức nên thường có nhiều người đến tham gia.", han: "<span>공</span> (Công) + <span>식</span> (Thức) + <span>적</span> (Đích)." },
+    { kr: "번개모임", vn: "Buổi offline chớp nhoáng (Kèo rủ đột xuất)", detail: "Buổi hẹn gặp mặt được rủ rê một cách bất ngờ, không có kế hoạch từ trước.", ex_kr: "원래 모이기로 한 게 아닌데, 플랜이 있었던 게 아닌데 갑자기 \"오늘 한번 만날래요?\", \"오늘 되시는 분 있어요?\" 이러면서 모임을 만드는 게 번개모임이에요.", ex_vn: "Vốn dĩ không phải là định gặp nhau, không hề có kế hoạch trước, mà đột nhiên nhắn rủ 'Hôm nay mọi người có muốn gặp nhau một lát không?', 'Hôm nay có ai rảnh không?' – việc tạo ra buổi hẹn như vậy được gọi là Kèo chớp nhoáng (번개모임).", han: "🌱 <span>Từ thuần Hàn (번개: Tia chớp + 모임: Cuộc họp).</span>" },
+    { kr: "뒤풀이", vn: "Tăng hai, Tiệc sau sự kiện", detail: "Buổi tụ tập ăn uống, xả hơi sau khi một sự kiện, sự việc chính thức đã kết thúc.", ex_kr: "그리고 또 '뒤풀이'라는 말도 있어요. 모임이 다 끝나고 난 뒤에 풀어내는 그런 모임입니다. 보통 모임이 끝나고 나면 저녁 때가 되는데요, 그 때 다같이 모여서 저녁밥을 먹는 걸 뒤풀이라고 많이 말합니다.", ex_vn: "Và còn có từ 'Tăng hai/Tiệc sau sự kiện (뒤풀이)' nữa. Đó là buổi tụ tập để xả hơi sau khi buổi họp chính thức đã kết thúc. Thường thì khi họp nhóm xong là đến giờ tối, việc mọi người cùng nhau ăn bữa tối lúc đó thường được gọi là Đi tăng hai.", han: "🌱 <span>Từ thuần Hàn (뒤: Phía sau + 풀이: Sự giải tỏa).</span>" },
+    { kr: "매니아층", vn: "Nhóm người hâm mộ cuồng nhiệt", detail: "Tầng lớp những người cực kỳ đam mê và yêu thích sâu sắc một sở thích hay lĩnh vực nào đó.", ex_kr: "지금도 약간 매니아층인 그런 것들을 즐기고 싶다면 네이버 카페 같은 데 찾아보면 되게 오랫동안 그 모임을 가져왔던 그런 사람들을 만날 수 있을지도 몰라요.", ex_vn: "Ngay cả bây giờ, nếu bạn muốn tận hưởng những sở thích thuộc dạng dành cho nhóm người hâm mộ cuồng nhiệt (maniac) thì hãy thử tìm trên Naver Cafe, có khi bạn sẽ gặp được những người đã duy trì buổi họp mặt đó từ rất lâu rồi đấy.", han: "<span>매니아</span> (Maniac/Đam mê) + <span>층</span> (Tầng: Tầng lớp)." },
+    { kr: "등업", vn: "Lên cấp, Thăng hạng (trong diễn đàn)", detail: "Từ lóng mạng: Việc được quản trị viên nâng cấp bậc thành viên sau khi hoạt động tích cực trên diễn đàn (Cafe).", ex_kr: "예전에 올린 글들 그런 것들이 많이 남아 있기도 하고, 그리고 또 활동을 열심히 하면 등급을 업그레이드 시켜 주기도 해요. 이걸 줄여서 '등업'이라고 합니다.", ex_vn: "Những bài viết đăng từ ngày xưa cũng còn lưu lại rất nhiều, và nếu hoạt động tích cực thì họ còn nâng cấp bậc (업그레이드) cho bạn nữa. Việc này gọi tắt là 'Lên cấp' (등업).", han: "💬 <span>Từ lóng (등급: Đẳng cấp + 업: Up).</span>" },
+    { kr: "동아리", vn: "Câu lạc bộ (trong trường học)", detail: "Nhóm những người cùng sở thích tụ tập lại với nhau, thường dùng để chỉ CLB sinh viên/học sinh.", ex_kr: "카페는 약간 마을 사람들이나 그런 주민들의 모임 이런 거라고 생각을 한다면, 소모임 앱은 좀 가벼운 학교의 동아리 같은 느낌인 거죠. 좀 더 젊은 사람들이 참여를 하고요.", ex_vn: "Nếu nghĩ Naver Cafe giống như một buổi tụ họp của người dân trong làng, trong khu phố, thì ứng dụng Somoim lại mang lại cảm giác giống như một câu lạc bộ (동아리) nhẹ nhàng ở trường học vậy. Những người trẻ tuổi tham gia nhiều hơn.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "다꾸", vn: "Trang trí sổ tay (Nhật ký)", detail: "Từ lóng: Viết tắt của 다이어리 꾸미기 (Trang trí sổ nhật ký).", ex_kr: "다이어리에다가 일기 쓰기, 그래서 이거를 '다이어리 꾸미기'라고 많이 말을 하는데 이거를 또 줄여서 '다꾸'라고 합니다. 이런 다꾸를 같이 할 수 있는 다꾸 모임이라는 것도 있어요.", ex_vn: "Viết nhật ký vào sổ tay, cái này người ta thường gọi là 'Trang trí sổ tay', và viết tắt là 'Dakku'. Thậm chí còn có cả nhóm họp mặt những người cùng nhau trang trí sổ tay nữa cơ.", han: "💬 <span>Từ lóng (다이어리 + 꾸미기).</span>" },
+    { kr: "문예창작과", vn: "Khoa Sáng tác văn học", detail: "Ngành học đại học chuyên đào tạo về viết lách, sáng tác văn thơ, kịch bản.", ex_kr: "저도 제 친구를 따라서 이 소모임 앱에 있는 모임을 한 번 가본 적이 있는데요. 제 친구가 문예창작과였거든요. 시나 소설 이런 걸 배우는 걸 문예창작과라고 하는데, 그래서 소설 쓰기 모임에 가봤어요.", ex_vn: "Tôi cũng từng theo bạn mình đến tham gia một buổi họp trên ứng dụng Somoim này. Bạn tôi học Khoa Sáng tác văn học mà. Việc học về thơ ca, tiểu thuyết được gọi là Khoa Sáng tác văn học, nên tôi đã thử đến buổi họp mặt viết tiểu thuyết.", han: "<span>문예</span> (Văn nghệ) + <span>창작</span> (Sáng tác) + <span>과</span> (Khoa)." },
+    { kr: "왁자지껄하다", vn: "Ồn ào, Náo nhiệt", detail: "Nhiều người nói chuyện ồn ào cùng lúc tạo ra không khí huyên náo.", ex_kr: "모임이라고 하면 약간 에너지 넘치는 사람들끼리 모여서 막 이렇게 왁자지껄 떠드는 느낌이 있었거든요. 그래서 잘 안 나갔었는데...", ex_vn: "Nhắc đến các buổi họp nhóm, tôi luôn có cảm giác đó là nơi những người tràn đầy năng lượng tụ tập lại rồi buôn chuyện ồn ào náo nhiệt. Thế nên tôi ít khi tham gia...", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "차분하다", vn: "Trầm tĩnh, Điềm đạm", detail: "Thái độ hoặc không khí yên tĩnh, nhẹ nhàng, không xốc nổi.", ex_kr: "이런 모임은 되게 차분하고 사람들끼리 모여서 편안하게 이야기 나누니까 되게 즐거운 기억으로 남아 있어요.", ex_vn: "Nhưng buổi họp này lại rất trầm tĩnh và yên bình, mọi người tụ tập lại và trò chuyện thoải mái nên nó vẫn đọng lại trong tôi như một kỷ niệm rất vui.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "느슨하다", vn: "Lỏng lẻo, Chùng", detail: "Không chặt chẽ, không có tính ràng buộc cao (về luật lệ, tổ chức).", ex_kr: "근데 이런 모임들은 정말 느슨합니다. 그게 장점이 될 수도 있지만 단점이 될 수도 있겠죠. 모임이 느슨하고 취미로 하는 거고 그러다 보니까 그다지 특별한 프로그램 같은 게 없을 수가 있어요.", ex_vn: "Nhưng những hội nhóm kiểu này thì thực sự rất lỏng lẻo. Đó có thể là ưu điểm mà cũng có thể là nhược điểm. Nhóm hoạt động lỏng lẻo chỉ vì sở thích nên có thể sẽ chẳng có chương trình gì đặc biệt cả.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "시간 낭비", vn: "Lãng phí thời gian", detail: "Việc sử dụng thời gian vào những việc vô ích, không đem lại giá trị.", ex_kr: "그러면 거기에서 편안함을 느끼는 사람들도 있겠지만, 어떤 사람들은 이게 약간 시간 낭비 같다고 생각할 수도 있어요.", ex_vn: "Thế thì cũng sẽ có những người cảm thấy thoải mái với điều đó, nhưng lại có những người nghĩ rằng việc này có vẻ hơi lãng phí thời gian.", han: "<span>시간</span> (Thời gian) + <span>낭비</span> (Lãng phí)." },
+    { kr: "우왕좌왕하다", vn: "Bối rối, Đi qua đi lại", detail: "Tình trạng không biết phương hướng, luống cuống không biết phải làm gì (Sang trái sang phải).", ex_kr: "약간 이끌어주는 리더가 없으니까 막 우왕좌왕 대충 흐지부지 모임이 진행이 될 수가 있어요. 그리고 또 꼭 나와야 되는 게 아니니까 사람들이 한두 명씩 줄어들더니 그 모임이 없어지기도 하죠.", ex_vn: "Vì không có một người leader đứng ra dẫn dắt nên buổi họp có thể diễn ra một cách lộn xộn luống cuống và rồi kết thúc qua loa đại khái. Hơn nữa vì không bắt buộc phải tham gia nên người ta cứ rơi rụng dần một hai người, rồi nhóm đó giải tán luôn cũng có.", han: "<span>우</span> (Hữu: Phải) + <span>왕</span> (Vãng: Đi) + <span>좌</span> (Tả: Trái) + <span>왕</span> (Vãng: Đi)." },
+    { kr: "흐지부지되다", vn: "Qua loa, Phai nhạt dần (Đầu voi đuôi chuột)", detail: "Việc gì đó bắt đầu thì có vẻ hào hứng nhưng dần dần biến mất, không có kết quả rõ ràng.", ex_kr: "약간 이끌어주는 리더가 없으니까 막 우왕좌왕 대충 흐지부지 모임이 진행이 될 수가 있어요.", ex_vn: "Vì thiếu người dẫn dắt nên buổi gặp mặt có thể diễn ra một cách lộn xộn luống cuống rồi kết thúc qua loa mờ nhạt.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "기껏", vn: "Cất công, Dày công", detail: "Mất công sức, thời gian làm gì đó (nhưng kết quả không như ý) / Cùng lắm là.", ex_kr: "기껏 시간을 내서 모임에 갔는데 좀 더 깊이 있게 배우고 좀 더 좋은 시간을 보내고 싶다고 생각을 하게 되는 거죠. 그래서 이런 사람들을 위해서 프리미엄 유료 모임이 생겨났습니다.", ex_vn: "Người ta sẽ nghĩ rằng đã cất công dành thời gian đến dự buổi họp rồi thì phải được học hỏi sâu sắc hơn và có một khoảng thời gian chất lượng hơn chứ. Vì thế nên các hội nhóm trả phí Premium dành cho những người này mới ra đời.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "알차다", vn: "Bổ ích, Có ý nghĩa", detail: "Nội dung phong phú, thời gian được sử dụng hiệu quả, không bị lãng phí.", ex_kr: "비슷한 취향을 가진 사람들끼리 이 모임에서 만나서 정말 깊이 있게 정말 많은 것들을 배울 수 있게 되는 거예요. 그리고 좀 더 알찬 시간을 보낼 수가 있는 거죠.", ex_vn: "Những người có cùng sở thích gặp nhau trong buổi họp này có thể học hỏi được rất nhiều thứ một cách sâu sắc. Và nhờ thế họ có thể tận hưởng một khoảng thời gian bổ ích và ý nghĩa hơn.", han: "🌱 <span>Từ thuần Hàn (알: Hạt/Ruột + 차다: Đầy).</span>" },
+    { kr: "프리미엄", vn: "Cao cấp (Premium)", detail: "Chất lượng cao, đặc biệt hơn mức bình thường, thường phải trả phí đắt hơn.", ex_kr: "기껏 시간을 내서 모임에 갔는데 좀 더 깊이 있게 배우고 좀 더 좋은 시간을 보내고 싶다고 생각을 하게 되는 거죠. 그래서 이런 사람들을 위해서 프리미엄 유료 모임이 생겨났습니다.", ex_vn: "Đã cất công dành thời gian đến dự thì họ muốn học hỏi sâu hơn và trải qua thời gian chất lượng hơn. Vì thế các hội nhóm trả phí cao cấp (Premium) đã ra đời dành cho đối tượng này.", han: "💬 <span>Từ ngoại lai (Premium).</span>" },
+    { kr: "운영하다", vn: "Vận hành, Điều hành", detail: "Quản lý và điều khiển một tổ chức, chương trình hoặc doanh nghiệp hoạt động.", ex_kr: "제대로 프로그램을 만들고 운영을 하려면 아무래도 그냥 취미로 하기에는 좀 어렵잖아요. 그래서 사람들에게 돈을 받아서 그 돈을 받은 회사가 리더들을 찾는 거예요.", ex_vn: "Để tạo ra một chương trình bài bản và vận hành nó đàng hoàng thì làm kiểu chỉ vì sở thích thôi là hơi khó. Thế nên người ta thu tiền của học viên, rồi công ty nhận tiền đó sẽ đi tìm kiếm các Leader.", han: "<span>운</span> (Vận: Di chuyển) + <span>영</span> (Doanh: Quản lý)." },
+    { kr: "책임감", vn: "Tinh thần trách nhiệm", detail: "Cảm giác phải làm tròn nghĩa vụ và chịu trách nhiệm với công việc của mình.", ex_kr: "그래서 그 회원들에게 받은 돈 중에 일부를 그 모임장에게 주는 거예요. 그러면 모임장이 책임감을 가지고 좀 더 열심히 하려고 하겠죠.", ex_vn: "Vì vậy họ trích một phần tiền thu được từ hội viên để trả cho Trưởng nhóm. Có như thế thì Trưởng nhóm mới có tinh thần trách nhiệm và cố gắng làm việc chăm chỉ hơn chứ.", han: "<span>책임</span> (Trách nhiệm) + <span>감</span> (Cảm: Cảm giác)." },
+    { kr: "프로페셔널하다", vn: "Chuyên nghiệp", detail: "Thái độ, kỹ năng làm việc ở đẳng cấp chuyên gia, bài bản.", ex_kr: "그리고 또 이 모임장들도 아무나 그냥 되는 게 아니라 정말 프로페셔널한 그런 모임장들을 데려올 수가 있겠죠. 예를 들어서 그 분야의 교수나 작가님이나 CEO 이런 전문가들을 데려올 수가 있습니다.", ex_vn: "Và những Trưởng nhóm này cũng không phải là ai làm cũng được, mà họ có thể mời đến những Trưởng nhóm thực sự chuyên nghiệp. Ví dụ như họ có thể mời các chuyên gia như Giáo sư, Nhà văn hay CEO trong lĩnh vực đó.", han: "💬 <span>Từ ngoại lai (Professional).</span>" },
+    { kr: "전문가", vn: "Chuyên gia", detail: "Người có kiến thức sâu rộng và kỹ năng xuất sắc trong một lĩnh vực cụ thể.", ex_kr: "예를 들어서 그 분야의 교수나 작가님이나 CEO 이런 전문가들을 데려올 수가 있습니다. 이 모임장들은 회사에서 돈을 받을 수가 있으니까 정말 직업처럼 이 모임을 열심히 이끌어 갑니다.", ex_vn: "Ví dụ như họ có thể mời các chuyên gia như Giáo sư, Nhà văn hay CEO trong lĩnh vực đó. Vì các Trưởng nhóm này nhận được thù lao từ công ty nên họ sẽ dẫn dắt hội nhóm một cách nhiệt tình giống như một công việc thực sự.", han: "<span>전문</span> (Chuyên môn) + <span>가</span> (Gia: Người)." },
+    { kr: "취향", vn: "Sở thích, Gu", detail: "Khuynh hướng yêu thích một phong cách, đồ vật hay hoạt động nhất định.", ex_kr: "그러다 보니까 비슷한 취향을 가진 사람들끼리 이 모임에서 만나서 정말 깊이 있게 정말 많은 것들을 배울 수 있게 되는 거예요.", ex_vn: "Bởi thế nên những người có cùng sở thích (gu) khi gặp nhau trong hội nhóm này có thể học hỏi được vô số điều một cách vô cùng sâu sắc.", han: "<span>취</span> (Thú: Hướng tới) + <span>향</span> (Hướng)." },
+    { kr: "국한되다", vn: "Bị giới hạn, Bó hẹp", detail: "Bị hạn chế trong một phạm vi, lĩnh vực hay không gian nhất định.", ex_kr: "여기는 꼭 책에 국한되지 않고 정말 다양한 모임들이 있어요. 메인 페이지를 보니까 <연애 오답 노트 모임>이라는 게 있더라고요.", ex_vn: "Ở đây không chỉ bị giới hạn bó hẹp trong việc đọc sách mà có cực kỳ nhiều các nhóm đa dạng. Tôi nhìn trang chủ thì thấy có cả nhóm 'Viết lại lỗi sai trong tình yêu' nữa cơ.", han: "<span>국</span> (Cục: Phạm vi) + <span>한</span> (Hạn: Giới hạn) + <span>되다</span>." },
+    { kr: "오답 노트", vn: "Vở ghi lỗi sai", detail: "Cuốn sổ dùng để ghi chép lại những câu làm sai (thường trong học tập) để rút kinh nghiệm.", ex_kr: "오답이라는 거는 정답의 반댓말이죠. 그러니까 틀린 겁니다. 틀린 것들을 모아서 노트에 써놓은 거를 '오답 노트'라고 해요.", ex_vn: "Câu trả lời sai (오답) là từ trái nghĩa với Câu trả lời đúng. Tức là những câu bị sai. Việc tập hợp những câu sai lại rồi viết vào một cuốn sổ được gọi là 'Vở ghi lỗi sai'.", han: "<span>오</span> (Ngộ: Sai) + <span>답</span> (Đáp: Trả lời) + <span>노트</span> (Note)." },
+    { kr: "콘텐츠", vn: "Nội dung (Content)", detail: "Các thông tin, video, bài báo, phim ảnh được cung cấp trên các phương tiện truyền thông.", ex_kr: "모임장이 영화, 드라마, 책 같은 거를 보면 좋을 만한 것들을 쫙 정리를 해서 미리 보내줍니다. 그러면 이 모임에 나가기 전에 이런 콘텐츠들을 미리 보고 모임에 나가야 돼요.", ex_vn: "Trưởng nhóm sẽ tổng hợp lại những bộ phim, phim truyền hình, hay sách đáng để xem rồi gửi trước cho mọi người. Thế thì trước khi tham gia buổi họp, bạn phải xem trước những nội dung (content) này rồi mới đến.", han: "💬 <span>Từ ngoại lai (Contents).</span>" },
+    { kr: "가정식", vn: "Cơm nhà, Món ăn gia đình", detail: "Những món ăn nấu tại nhà, mang hương vị bình dị thường ngày.", ex_kr: "제가 이렇게 훑어보니까 일본인 선생님이 운영하시는 일본 가정식 모임도 있더라고요. 일본 요리 드라마를 미리 보고 만나서 이야기 나누고, 그리고 거기에 나왔던 요리를 같이 해보는 겁니다.", ex_vn: "Tôi lướt qua thì thấy có cả nhóm Nấu cơm gia đình Nhật Bản do một cô giáo người Nhật điều hành nữa. Mọi người xem trước một bộ phim truyền hình về ẩm thực Nhật, gặp nhau để thảo luận rồi cùng nhau làm món ăn xuất hiện trong phim.", han: "<span>가정</span> (Gia đình) + <span>식</span> (Thực: Bữa ăn)." },
+    { kr: "직장 동료", vn: "Đồng nghiệp", detail: "Người cùng làm việc tại một công ty, cơ quan.", ex_kr: "전에 제 직장 동료 중에 한 명이 트레바리에 가본 적이 있다고 했는데, 진짜 갈 때만 깊이 있게 이야기하게 되지 끝나고 나서 더 이 모임이 계속되지는 않는다고 하더라고요.", ex_vn: "Trước đây có một người đồng nghiệp của tôi kể là từng tham gia nhóm Trevari rồi, cậu ấy bảo là chỉ lúc đi tham gia thì mới nói chuyện sâu sắc vậy thôi chứ xong rồi là nhóm cũng không còn tiếp tục liên lạc thêm nữa.", han: "<span>직장</span> (Chức tràng: Nơi làm việc) + <span>동료</span> (Đồng liêu: Người cùng làm)." },
+    { kr: "한꺼번에", vn: "Cùng một lúc", detail: "Làm nhiều việc hoặc nhiều thứ xuất hiện đồng thời tại một thời điểm.", ex_kr: "그래서 인터넷 카페나 소모임 같은 앱이나 문토 같은 플랫폼이나 이런 유료 커뮤니티나 이런 곳이 다 없어지지 않고 한꺼번에 다 같이 있는 거예요.", ex_vn: "Chính vì vậy nên những nơi như Naver Cafe, các ứng dụng như Somoim, nền tảng như Munto hay các cộng đồng trả phí này đều không bị biến mất mà cùng tồn tại đồng thời một lúc (bổ sung cho nhau).", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "중고거래", vn: "Mua bán đồ cũ, Giao dịch đồ thanh lý", detail: "Việc mua bán lại những đồ vật đã qua sử dụng.", ex_kr: "당근이라는 앱은 중고거래를 할 수 있는 앱입니다. 중고거래가 뭐죠? 내가 썼지만 지금은 필요가 없는 거를 새것보다 좀 더 싸게 파는 거, 그리고 그걸 사는 거, 그거를 중고거래라고 하죠.", ex_vn: "Ứng dụng Danggeun là một ứng dụng dùng để mua bán đồ cũ. Giao dịch đồ cũ là gì? Đó là việc mình đem bán lại món đồ mình đã từng dùng nhưng giờ không cần nữa với giá rẻ hơn đồ mới, và mua lại những món đồ đó, việc đó gọi là mua bán đồ cũ.", han: "<span>중고</span> (Trùng cổ: Đồ cũ) + <span>거래</span> (Giao dịch)." },
+    { kr: "예기치 못하다", vn: "Không lường trước được, Bất ngờ", detail: "Xảy ra ngoài sự tính toán, dự đoán của bản thân.", ex_kr: "보통 중고거래를 하려면 멀리 있는 사람들이랑 하게 될 수도 있잖아요. 근데 그렇게 되면 그 물건을 직접 보고 살 수가 없으니까 약간 생각하지 못했던, 예기치 못했던 일이 벌어지기도 합니다.", ex_vn: "Thông thường nếu muốn mua đồ cũ thì cũng có thể phải giao dịch với những người ở xa. Nhưng nếu thế thì mình không thể nhìn tận mắt món đồ để mua được, nên thỉnh thoảng cũng xảy ra những chuyện ngoài suy nghĩ, không lường trước được.", han: "<span>예기</span> (Dự kỳ: Dự tính) + <span>치 못하다</span> (Không thể)." },
+    { kr: "사기(를) 당하다", vn: "Bị lừa đảo", detail: "Bị kẻ xấu lừa gạt lấy mất tài sản, tiền bạc.", ex_kr: "사진에서는 꽤 괜찮았는데 막상 택배를 받고 보니까 생각보다 너무 상태가 안 좋을 수도 있고요. 그냥 이 정도면 다행인데 아예 사기를 당할 수도 있습니다.", ex_vn: "Trên ảnh thì khá ổn nhưng đến lúc nhận bưu kiện rồi mới thấy tình trạng của nó tệ hơn mình nghĩ nhiều. Nếu chỉ đến mức này thì còn may, chứ có khi bị lừa đảo luôn cơ.", han: "<span>사기</span> (Trá ngụy: Lừa gạt) + <span>당하다</span> (Bị)." },
+    { kr: "벽돌", vn: "Cục gạch", detail: "Khối làm bằng đất nung dùng để xây nhà (thường dùng làm trò lừa đảo khi giao hàng).", ex_kr: "아예 사기를 당할 수도 있습니다. 약간 좀 유명한 얘기인데, 상자에다가 진짜 물건이 아니라 벽돌을 넣어서 보내는 사람들이 있대요. 정말 너무하지 않나요? 벽돌은 무거우니까 딱 상자를 받았을 때 제대로 물건이 들어 있다고 생각하게 되는 거예요.", ex_vn: "Có khi còn bị lừa đảo luôn cơ. Đây là một câu chuyện khá nổi tiếng, nghe bảo có những người thay vì bỏ hàng thật thì lại nhét một cục gạch vào thùng giấy rồi gửi đi. Thật sự quá đáng đúng không? Vì cục gạch nó nặng nên khi vừa nhận thùng hàng là người ta tưởng ngay bên trong có đồ thật.", han: "🌱 <span>Từ thuần Hàn (벽: Tường + 돌: Đá).</span>" },
+    { kr: "직거래", vn: "Giao dịch trực tiếp", detail: "Người mua và người bán gặp nhau tận mặt để trao đổi tiền và hàng hóa.", ex_kr: "이런 사기들이 있으니까 진짜로 누군가를 직접 만나서 뭔가를 사는 게 제일 안전하겠죠. 이렇게 직접 사람을 만나서 뭔가를 사고파는 걸 '직거래'라고 합니다. 이 당근 앱을 사용하면 직거래를 할 수가 있어서 그게 정말 좋아요.", ex_vn: "Vì có những vụ lừa đảo như vậy nên việc thật sự gặp gỡ trực tiếp ai đó để mua là an toàn nhất. Việc gặp người thật để mua bán như vậy gọi là 'Giao dịch trực tiếp'. Dùng ứng dụng Danggeun có thể giao dịch trực tiếp nên điều đó thực sự rất tuyệt.", han: "<span>직</span> (Trực: Trực tiếp) + <span>거래</span> (Giao dịch)." },
+    { kr: "소통하다", vn: "Giao tiếp, Kết nối", detail: "Trao đổi ý kiến, nói chuyện qua lại với nhau để tạo sự thấu hiểu.", ex_kr: "예를 들어서 \"우리 동네에서 제일 맛있는 붕어빵 집이 어디인가요?\" 이런 질문을 하기도 하고... 이런 식으로 사람들끼리 소통하기 시작을 하더니 언젠가부터는 '경찰과 도둑' 모임 같은 모임을 하자는 이야기가 나왔습니다.", ex_vn: "Ví dụ như hỏi 'Quán bánh cá ngon nhất xóm mình nằm ở đâu vậy ạ?'... Mọi người bắt đầu giao tiếp kết nối với nhau theo cách đó, rồi tự lúc nào nảy sinh ra ý tưởng làm cái nhóm 'Cảnh sát và Tên trộm'.", han: "<span>소통</span> (Sơ thông: Thông suốt) + <span>하다</span>." },
+    { kr: "술래잡기", vn: "Trò trốn tìm, Trò đuổi bắt", detail: "Trò chơi dân gian trong đó một người phải đi tìm hoặc đuổi bắt những người khác.", ex_kr: "경찰과 도둑이라는 거는 게임 이름이에요. 약간 술래잡기 같은 그런 느낌이라고 말씀을 드렸죠. 원래 이거는 어릴 때 하는 게임인데 그냥 동네에 사는 사람들끼리 모여서 어릴 때 놀이터에서 놀았던 그 느낌으로 다같이 모여서 놀기로 하는 겁니다.", ex_vn: "Cảnh sát và Tên trộm là tên một trò chơi. Tôi đã bảo nó mang cảm giác hơi giống trò trốn tìm đuổi bắt ấy. Vốn dĩ đây là trò chơi của con nít, nhưng những người sống cùng một xóm tụ tập lại, rủ nhau chơi chung để tìm lại cảm giác chơi ngoài sân chơi hồi bé.", han: "🌱 <span>Từ thuần Hàn.</span>" },
+    { kr: "추억", vn: "Kỷ niệm, Hồi ức", detail: "Những hình ảnh, sự việc đã qua được lưu giữ lại trong trí nhớ.", ex_kr: "한국인들이 스몰 토크를 잘 안 한다고는 하지만, 한국인들도 어릴 때는 그냥 동네 놀이터에 나가면 거기에 있는 친구랑 친해지고 바로 같이 놀고 그런 추억들이 다들 있거든요.", ex_vn: "Tuy bảo người Hàn ít khi trò chuyện xã giao, nhưng ai cũng có những kỷ niệm thời bé, hễ cứ ra sân chơi trong xóm là lại kết bạn và chơi ngay cùng mấy đứa nhỏ ở đó.", han: "<span>추</span> (Truy: Tìm về) + <span>억</span> (Ức: Trí nhớ)." },
+    { kr: "구정", vn: "Tết Âm lịch (Cựu chính)", detail: "Ngày tết Nguyên Đán tính theo Âm lịch (từ cũ, hiện nay thường dùng 설날 hơn).", ex_kr: "다음주는 설날이죠. 음력 새해, 다른 말로는 '구정'이라고 부르죠. 공지에도 올릴 거지만 설날을 맞이해서 이번 라이브는 조금 쉬어가려고 합니다.", ex_vn: "Tuần sau là Tết Nguyên Đán rồi nhỉ. Năm mới Âm lịch, hay còn gọi bằng một từ khác là 'Cựu chính' (Tết cũ). Tôi cũng sẽ đăng thông báo nhưng nhân dịp Tết nên tuần này tôi định sẽ tạm nghỉ livestream một chút.", han: "<span>구</span> (Cựu: Cũ) + <span>정</span> (Chính: Tháng giêng)." },
+    { kr: "음력", vn: "Âm lịch", detail: "Loại lịch tính theo chu kỳ của Mặt Trăng.", ex_kr: "나라마다 아마 다르겠지만 어쨌든 간에 음력으로는 아직 2025년이라고 합니다. 네, 음력으로는 아직 새해가 아니에요. 다음주부터 새해잖아요.", ex_vn: "Có lẽ mỗi nước mỗi khác nhưng dù sao thì theo Âm lịch, hiện tại vẫn đang là năm 2025. Vâng, theo Âm lịch thì vẫn chưa sang năm mới. Từ tuần sau mới là năm mới mà.", han: "<span>음</span> (Âm: Mặt trăng) + <span>력</span> (Lịch)." },
+    { kr: "공지", vn: "Thông báo", detail: "Việc báo cho nhiều người cùng biết về một sự việc nào đó.", ex_kr: "다음주는 설날이죠. 음력 새해, 다른 말로는 '구정'이라고 부르죠. 공지에도 올릴 거지만 설날을 맞이해서 이번 라이브는 조금 쉬어가려고 합니다.", ex_vn: "Tuần sau là Tết rồi nhỉ. Tôi cũng sẽ đăng lên bản thông báo nhưng nhân dịp Tết nên livestream tuần này tôi dự định sẽ nghỉ ngơi một chút.", han: "<span>공</span> (Công: Chung) + <span>지</span> (Tri: Biết)." },
+    { kr: "쉬어가다", vn: "Tạm nghỉ ngơi, Dừng lại một nhịp", detail: "Tạm dừng công việc hoặc lịch trình để nghỉ ngơi trước khi tiếp tục.", ex_kr: "공지에도 올릴 거지만 설날을 맞이해서 이번 라이브는 조금 쉬어가려고 합니다. 여러분들 나라에서도 음력 새해를 챙기나요?", ex_vn: "Tôi sẽ đăng thông báo cụ thể nhưng nhân dịp Tết Âm lịch nên buổi livestream lần này tôi tính sẽ tạm nghỉ một bữa. Ở đất nước các bạn có ăn mừng năm mới Âm lịch không?", han: "🌱 <span>쉬다 (Nghỉ) + 어 가다 (Trạng thái tiếp diễn).</span>" },
+    { kr: "도전하다", vn: "Thử sức, Thử thách", detail: "Dám đối mặt và làm thử một việc khó khăn hoặc việc mới mẻ.", ex_kr: "혹시 새해에 시작하고 싶었는데 시작하지 못한 것들이 있거나 아니면 약간 하고 싶었는데 흐지부지된 것들이 있다면, 이제 다음주부터 다시 새로운 새해니까 여러분들 포기하거나 아니면 하고 싶었는데 못했던 것들 다음주부터 한번 다시 도전해 보는 것도 좋을 것 같아요.", ex_vn: "Nếu các bạn có việc gì muốn bắt đầu vào năm mới mà chưa làm được, hoặc muốn làm mà lại bị bỏ dở giữa chừng, thì từ tuần sau là một năm mới thực sự rồi, các bạn hãy thử sức lại một lần nữa vào tuần sau xem sao nhé.", han: "<span>도</span> (Khiêu: Gây sự) + <span>전</span> (Chiến)." },
+    { kr: "상태", vn: "Trạng thái, Tình trạng", detail: "Điều kiện, mức độ hoặc hình dáng hiện tại của một sự vật, sự việc.", ex_kr: "예를 들어서 사진에서는 꽤 괜찮았는데 막상 택배를 받고 보니까 생각보다 너무 상태가 안 좋을 수도 있고요. 그냥 이 정도면 다행인데 아예 사기를 당할 수도 있습니다.", ex_vn: "Ví dụ như trên ảnh thì trông khá ổn nhưng đến lúc mở kiện hàng ra thì tình trạng của nó lại tệ hơn mình nghĩ rất nhiều. Nếu chỉ bị ở mức này thì còn may chán, chứ có khi còn bị lừa trắng trợn cơ.", han: "<span>상</span> (Trạng: Hình dáng) + <span>태</span> (Thái: Dáng vẻ)." },
+    { kr: "대표적이다", vn: "Tiêu biểu, Đại diện", detail: "Nổi bật nhất, điển hình nhất trong một nhóm.", ex_kr: "내가 썼지만 지금은 필요가 없는 거를 새것보다 좀 더 싸게 파는 거, 그리고 그걸 사는 거, 그거를 중고거래라고 하죠. 이 중고거래를 할 수 있는 정말 대표적인 앱이 당근이라는 앱입니다.", ex_vn: "Bán rẻ hơn đồ mới món đồ mình từng dùng nhưng giờ không cần nữa, và việc mua nó, gọi là giao dịch đồ cũ. Một ứng dụng thật sự tiêu biểu cho việc giao dịch đồ cũ này chính là ứng dụng Danggeun.", han: "<span>대</span> (Đại: Thay thế) + <span>표</span> (Biểu: Thể hiện) + <span>적</span> (Đích)." }
+];
+
+// Trộn mảng 50 từ
+vocabList.sort(() => 0.5 - Math.random());
+
+// Tạo cấu trúc câu hỏi
+const quizData = vocabList.map((item, index) => {
+    let pool = vocabList.filter((_, i) => i !== index);
+    pool.sort(() => 0.5 - Math.random());
+    let distractors = [pool[0].vn, pool[1].vn, pool[2].vn];
+    
+    let options = [...distractors, item.vn];
+    options.sort(() => 0.5 - Math.random());
+    
+    return {
+        kr: item.kr,
+        options: options,
+        correctIndex: options.indexOf(item.vn),
+        answerText: item.vn,
+        detail: item.detail,
+        ex_kr: item.ex_kr,
+        ex_vn: item.ex_vn,
+        han: item.han
+    };
+});
+
+let score = 0;
+let answeredCount = 0;
+const container = document.getElementById('quiz-container');
+
+function renderQuiz() {
+    let html = '';
+    quizData.forEach((q, qIndex) => {
+        html += `
+        <div class="question-card" id="q-card-${qIndex}">
+            <div class="q-header">Câu ${qIndex + 1} / 50</div>
+            <div class="q-word">${q.kr}</div>
+            <div class="options" id="opts-${qIndex}">
+                ${q.options.map((opt, oIndex) => `
+                    <button class="opt-btn" onclick="checkAns(${qIndex}, ${oIndex}, this)">${opt}</button>
+                `).join('')}
+            </div>
+            
+            <div class="explanation" id="exp-${qIndex}" style="display:none;">
+                <strong class="correct-ans">✅ Đáp án đúng: ${q.answerText}</strong>
+                <div class="meaning"><em>Giải nghĩa:</em> ${q.detail}</div>
+                
+                <div class="example-box">
+                    <div class="ex-header">
+                        📖 <strong>Ví dụ trích từ Podcast:</strong> 
+                        <span class="kr-ex">"${q.ex_kr}"</span>
+                    </div>
+                    <div class="vn-ex">➔ ${q.ex_vn}</div>
+                </div>
+
+                <div class="han-viet-box">🔍 <strong>Phân tích:</strong> ${q.han}</div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function checkAns(qIndex, selectedIndex, btnElement) {
+    const q = quizData[qIndex];
+    const optionsDiv = document.getElementById(`opts-${qIndex}`);
+    const buttons = optionsDiv.querySelectorAll('.opt-btn');
+    
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.correctIndex) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+    
+    answeredCount++;
+    if (selectedIndex === q.correctIndex) {
+        score++;
+    }
+    
+    document.getElementById('score-text').innerText = `Điểm: ${score} / ${answeredCount} (Đã làm: ${answeredCount}/50)`;
+    document.getElementById(`exp-${qIndex}`).style.display = 'block';
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
